@@ -1,0 +1,4 @@
+# 这个分支只放打包产物（GitHub Pages 发布用），源码在 main 分支
+node_modules/
+design/
+.DS_Store
