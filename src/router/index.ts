@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 import type { RouteRecordRaw } from 'vue-router'
 
 import constantRoutes from './routers'
@@ -7,7 +7,13 @@ import { usePermissionStore } from '@/stores/permission'
 import { useAppStore } from '@/stores/app'
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  /**
+   * 这里用 hash 模式（地址形如 /zhao-admin/#/dashboard）
+   * 原因：GitHub Pages 是纯静态托管，没有服务端 rewrite，history 模式下刷新 /system/user 会直接 404。
+   * hash 模式所有路由都落在 # 后面，服务器永远只请求 index.html，静态托管天然可用。
+   * 若以后换成有 rewrite 能力的服务器（Nginx / 云托管），改回 createWebHistory(import.meta.env.BASE_URL) 即可。
+   */
+  history: createWebHashHistory(),
   routes: constantRoutes,
 })
 

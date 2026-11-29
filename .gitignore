@@ -16,3 +16,6 @@ design/
 
 package-lock.json
 pnpm-lock.yaml
+
+# mock 插件生成的临时打包文件
+src/mock/modules/*.bundled_*.mjs

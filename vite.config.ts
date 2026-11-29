@@ -21,7 +21,9 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: './',
+  // GitHub Pages 项目站地址是 https://<用户>.github.io/zhao-admin/
+  // 所以资源前缀必须是 /zhao-admin/，不能是 './' 或 '/'
+  base: '/zhao-admin/',
   plugins: [
     vue(),
     tailwindcss(),
